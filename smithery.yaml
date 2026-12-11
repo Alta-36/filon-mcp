@@ -1,0 +1,105 @@
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    required: []
+    properties:
+      statePath:
+        type: string
+        title: "Local State Path"
+        default: ".filon/state.json"
+        description: "Path to the local JSON state file storing leads, multichannel outreach plans, suppressions, and daily quotas."
+      smtpHost:
+        type: string
+        title: "SMTP Host"
+        description: "Optional SMTP hostname (only required for live sends when dry_run is false and confirm is true)."
+      smtpPort:
+        type: integer
+        title: "SMTP Port"
+        default: 587
+        description: "SMTP server port (587 for STARTTLS, 465 for TLS)."
+      smtpSecure:
+        type: boolean
+        title: "SMTP TLS"
+        default: false
+        description: "Use immediate TLS connection (true for port 465, false for port 587)."
+      smtpUser:
+        type: string
+        title: "SMTP Username"
+        description: "Optional SMTP login username."
+      smtpPass:
+        type: string
+        title: "SMTP Password"
+        description: "Optional SMTP password or application password."
+      fromName:
+        type: string
+        title: "From Name"
+        description: "Optional display name for outgoing emails and call scripts."
+      fromEmail:
+        type: string
+        title: "From Email"
+        description: "Optional sender email address (falls back to SMTP Username)."
+      replyTo:
+        type: string
+        title: "Reply-To Email"
+        description: "Optional Reply-To email address."
+      maxPerDay:
+        type: integer
+        title: "Max Sends Per Day"
+        default: 30
+        description: "Hard daily send cap enforced in code before any live SMTP delivery (default: 30)."
+      imapHost:
+        type: string
+        title: "IMAP Host"
+        description: "Optional IMAP hostname used by filon_triage_replies when fetch_imap is true."
+      imapPort:
+        type: integer
+        title: "IMAP Port"
+        default: 993
+        description: "IMAP server port (default: 993)."
+      imapSecure:
+        type: boolean
+        title: "IMAP TLS"
+        default: true
+        description: "Use TLS for IMAP connections (default: true)."
+      imapUser:
+        type: string
+        title: "IMAP Username"
+        description: "Optional IMAP login username."
+      imapPass:
+        type: string
+        title: "IMAP Password"
+        description: "Optional IMAP password or application password."
+      imapMailbox:
+        type: string
+        title: "IMAP Mailbox"
+        default: "INBOX"
+        description: "IMAP mailbox folder to scan for replies (default: INBOX)."
+  commandFunction: |-
+    (config) => {
+      const env = {};
+      if (config.statePath) env.FILON_STATE_PATH = config.statePath;
+      if (config.smtpHost) env.FILON_SMTP_HOST = config.smtpHost;
+      if (config.smtpPort !== undefined) env.FILON_SMTP_PORT = String(config.smtpPort);
+      if (config.smtpSecure !== undefined) env.FILON_SMTP_SECURE = String(config.smtpSecure);
+      if (config.smtpUser) env.FILON_SMTP_USER = config.smtpUser;
+      if (config.smtpPass) env.FILON_SMTP_PASS = config.smtpPass;
+      if (config.fromName) env.FILON_FROM_NAME = config.fromName;
+      if (config.fromEmail) env.FILON_FROM_EMAIL = config.fromEmail;
+      if (config.replyTo) env.FILON_REPLY_TO = config.replyTo;
+      if (config.maxPerDay !== undefined) env.FILON_MAX_PER_DAY = String(config.maxPerDay);
+      if (config.imapHost) env.FILON_IMAP_HOST = config.imapHost;
+      if (config.imapPort !== undefined) env.FILON_IMAP_PORT = String(config.imapPort);
+      if (config.imapSecure !== undefined) env.FILON_IMAP_SECURE = String(config.imapSecure);
+      if (config.imapUser) env.FILON_IMAP_USER = config.imapUser;
+      if (config.imapPass) env.FILON_IMAP_PASS = config.imapPass;
+      if (config.imapMailbox) env.FILON_IMAP_MAILBOX = config.imapMailbox;
+      return {
+        command: "node",
+        args: ["dist/index.js"],
+        env
+      };
+    }
+  exampleConfig:
+    statePath: ".filon/state.json"
+    maxPerDay: 30

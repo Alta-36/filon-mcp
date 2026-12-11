@@ -1,0 +1,67 @@
+{
+  "name": "filon-mcp",
+  "version": "0.1.0",
+  "description": "Open-source multichannel B2B outbound MCP server for Claude Desktop, Claude Code, and Cursor. Anti-slop copy auditor, 20s call scripts, LinkedIn DMs, local SMTP/IMAP, hard 30/day caps, and human approval.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Alta-36/filon-mcp.git"
+  },
+  "homepage": "https://github.com/Alta-36/filon-mcp#readme",
+  "bugs": {
+    "url": "https://github.com/Alta-36/filon-mcp/issues"
+  },
+  "type": "module",
+  "main": "./dist/index.js",
+  "bin": {
+    "filon-mcp": "./dist/index.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "README.fr.md",
+    "CONTRIBUTING.md",
+    "LICENSE",
+    "smithery.yaml",
+    "glama.json"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "demo": "node dist/index.js --demo",
+    "test": "tsc -p tsconfig.test.json && node --test dist-test/test/filon-mcp.test.js",
+    "typecheck": "tsc --noEmit"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "claude",
+    "claude-desktop",
+    "claude-code",
+    "cursor",
+    "outbound",
+    "b2b-outbound",
+    "multichannel",
+    "anti-slop",
+    "sales",
+    "sdr",
+    "email",
+    "smtp",
+    "imap",
+    "filon"
+  ],
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.1",
+    "imapflow": "^1.0.184",
+    "nodemailer": "^10.6.6",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "@types/nodemailer": "^8.0.2",
+    "typescript": "^5.8.3"
+  }
+}
